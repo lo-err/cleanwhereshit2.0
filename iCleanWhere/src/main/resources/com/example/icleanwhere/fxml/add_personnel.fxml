@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" styleClass="add-personnel-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.icleanwhere.controller.AddPersonnelController" stylesheets="@../css/add_personnel.css">
+    <fx:define>
+        <ToggleGroup fx:id="startAmPmGroup"/>
+        <ToggleGroup fx:id="endAmPmGroup"/>
+    </fx:define>
+
+    <Label styleClass="heading-1" text="Add New Personnel" />
+    <GridPane styleClass="form-grid">
+        <Label text="Name:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Location:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <ComboBox fx:id="locationCombo" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Shift Start:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <TextField fx:id="startTimeField" promptText="7:30" prefWidth="80" />
+            <RadioButton fx:id="startAm" text="AM" toggleGroup="$startAmPmGroup" selected="true" />
+            <RadioButton fx:id="startPm" text="PM" toggleGroup="$startAmPmGroup" />
+        </HBox>
+
+        <Label text="Shift End:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <HBox spacing="10" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <TextField fx:id="endTimeField" promptText="6:00" prefWidth="80" />
+            <RadioButton fx:id="endAm" text="AM" toggleGroup="$endAmPmGroup" />
+            <RadioButton fx:id="endPm" text="PM" toggleGroup="$endAmPmGroup" selected="true" />
+        </HBox>
+
+        <Label text="Extension:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <TextField fx:id="extensionField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Status:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <ComboBox fx:id="statusCombo" prefWidth="150" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <Label text="Description:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+        <TextArea fx:id="descriptionArea" GridPane.columnIndex="1" GridPane.rowIndex="6" prefHeight="100" wrapText="true" />
+    </GridPane>
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Save" onAction="#savePersonnel" styleClass="action-button" />
+        <Button text="Cancel" onAction="#cancel" styleClass="secondary-button" />
+    </HBox>
+</VBox>

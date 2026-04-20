@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane fx:controller="com.example.icleanwhere.controller.MainController" prefHeight="1000.0" prefWidth="1920.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <top>
+        <VBox spacing="10" styleClass="top-bar">
+            <Label styleClass="heading-1" text="iCleanWhere?" />
+            <Label styleClass="subtitle" text="Campus Personnel Finder" />
+            <HBox spacing="10" styleClass="nav-tabs">
+                <Button styleClass="nav-active" text="Menu" prefWidth="120" />
+                <Button onAction="#switchToPersonnelScene" styleClass="nav-button" text="All Personnel" prefWidth="120" />
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <HBox spacing="20.0" styleClass="main-content">
+            <!-- LEFT PANEL -->
+            <VBox alignment="TOP_CENTER" spacing="15.0" styleClass="left-panel" prefWidth="320" minWidth="320" maxWidth="320" HBox.hgrow="NEVER">
+                <Label fx:id="infoLabel" styleClass="info-text" text="Click on any marker on the map to filter." wrapText="true" maxWidth="Infinity" />
+                <Button onAction="#resetFilter" styleClass="action-button" text="🔄 Reset Filter" />
+                <Separator />
+                <Label styleClass="available-title" text="Personnel List" />
+                <ScrollPane fitToWidth="true" styleClass="personnel-scroll-pane" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="personnelListContainer" spacing="12.0" styleClass="personnel-list" />
+                </ScrollPane>
+            </VBox>
+
+            <!-- RIGHT PANEL -->
+            <VBox spacing="10.0" styleClass="map-container" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <Label styleClass="map-title" text="Campus Personnel Map" />
+                    <Label fx:id="personnelBadge" styleClass="personnel-badge" text="0 personnel on campus" />
+                </HBox>
+                <Label styleClass="map-subtitle" text="📍 Click any building marker to filter." />
+                <ScrollPane fitToHeight="true" fitToWidth="true" styleClass="map-scroll-pane" VBox.vgrow="ALWAYS">
+                    <GridPane alignment="CENTER" gridLinesVisible="false" hgap="20.0" vgap="20.0" styleClass="map-grid">
+                        <columnConstraints>
+                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="100.0" prefWidth="120.0" />
+                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="100.0" prefWidth="120.0" />
+                            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="100.0" prefWidth="120.0" />
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints minHeight="90.0" valignment="CENTER" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="90.0" valignment="CENTER" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="90.0" valignment="CENTER" vgrow="SOMETIMES" />
+                            <RowConstraints minHeight="90.0" valignment="CENTER" vgrow="SOMETIMES" />
+                        </rowConstraints>
+                        <!-- Row 0 -->
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Circle fill="#4A90E2" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="PTC" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Circle fill="#4A90E2" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="CSDL/ITS" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Circle fill="#50B7C1" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="OP" />
+                        </VBox>
+                        <!-- Row 1 -->
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Circle fill="#50B7C1" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="FVR" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Circle fill="#F5A623" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="BS" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                            <Circle fill="#F5A623" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="CHS" />
+                        </VBox>
+                        <!-- Row 2 -->
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Circle fill="#7ED321" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="CMA" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Circle fill="#7ED321" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="Forest" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                            <Circle fill="#E94E77" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="SP" />
+                        </VBox>
+                        <!-- Row 3 -->
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                            <Circle fill="#9B59B6" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="GYM" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                            <Circle fill="#1ABC9C" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="MBA" />
+                        </VBox>
+                        <VBox alignment="CENTER" onMouseClicked="#filterByLocation" styleClass="map-marker" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                            <Circle fill="#E67E22" radius="18.0" stroke="white" strokeType="INSIDE" strokeWidth="2.0" />
+                            <Label styleClass="marker-label" text="RS" />
+                        </VBox>
+                    </GridPane>
+                </ScrollPane>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,155 @@
+/* base.css – shared styles for all scenes */
+.root {
+    -fx-font-family: 'Segoe UI', 'System', sans-serif;
+    -fx-background-color: #f4f7fc;
+}
+
+/* ========== TYPOGRAPHY ========== */
+.heading-1 {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+.heading-2 {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+.subtitle {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 14px;
+}
+.info-text {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+/* ========== BUTTONS ========== */
+.action-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.action-button:hover {
+    -fx-background-color: #2980b9;
+}
+.secondary-button {
+    -fx-background-color: #95a5a6;
+    -fx-text-fill: white;
+    -fx-padding: 8 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #7f8c8d;
+}
+.nav-button, .nav-active {
+    -fx-min-width: 120px;
+    -fx-pref-width: 120px;
+    -fx-background-color: transparent;
+    -fx-font-size: 14px;
+    -fx-padding: 10 15;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+.nav-button {
+    -fx-text-fill: #7f8c8d;
+}
+.nav-button:hover {
+    -fx-text-fill: #3498db;
+    -fx-border-color: #3498db;
+}
+.nav-active {
+    -fx-text-fill: #3498db;
+    -fx-font-weight: bold;
+    -fx-border-color: #3498db;
+}
+
+/* ========== INPUT FIELDS ========== */
+.text-field, .password-field, .text-area, .combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #d0d7de;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+    -fx-prompt-text-fill: #9aa6b5;
+}
+.text-field:focused, .password-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(gaussian, rgba(52,152,219,0.15), 4, 0, 0, 2);
+}
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+.combo-box .arrow {
+    -fx-background-color: #7f8c8d;
+}
+
+/* ========== STATUS BADGES ========== */
+.status-badge-available {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+    -fx-background-radius: 20;
+}
+.status-badge-busy {
+    -fx-background-color: #e67e22;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+    -fx-background-radius: 20;
+}
+
+/* ========== PERSONNEL CARD ========== */
+.personnel-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 3);
+    -fx-padding: 15;
+    -fx-border-color: #edf2f7;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+.personnel-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-border-color: #cbd5e1;
+}
+.personnel-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+.personnel-location, .personnel-time, .personnel-extension {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+.personnel-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-line-spacing: 2;
+}
+
+/* ========== TOP BAR (navbar) ========== */
+.top-bar {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 2);
+    -fx-padding: 10 20 0 20;
+    -fx-spacing: 10;
+}
+.nav-tabs {
+    -fx-spacing: 5;
+}
+
+.button, .text-field, .combo-box, .scroll-pane, .list-view, .tree-view, .table-view {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

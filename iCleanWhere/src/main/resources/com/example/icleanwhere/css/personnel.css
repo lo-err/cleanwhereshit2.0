@@ -1,0 +1,18 @@
+@import "base.css";
+
+.filter-bar {
+    -fx-padding: 20;
+    -fx-spacing: 15;
+}
+.personnel-scroll {
+    -fx-fit-to-width: true;
+    -fx-background-color: transparent;
+}
+.personnel-scroll .viewport {
+    -fx-background-color: transparent;
+}
+.personnel-grid {
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+    -fx-padding: 10 0 20 0;
+}

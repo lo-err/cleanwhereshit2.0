@@ -1,0 +1,25 @@
+@import "base.css";
+
+.edit-container {
+    -fx-padding: 30;
+    -fx-spacing: 20;
+}
+.edit-grid {
+    -fx-hgap: 15;
+    -fx-vgap: 15;
+    -fx-padding: 20;
+}
+
+.combo-box .list-cell {
+    -fx-pref-width: 100%;
+}
+
+
+.combo-box {
+    -fx-pref-width: 150px;
+}
+
+.combo-box#startHour, .combo-box#startMinute,
+.combo-box#endHour, .combo-box#endMinute {
+    -fx-pref-width: 70px;
+}

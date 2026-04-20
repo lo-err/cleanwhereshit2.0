@@ -1,0 +1,24 @@
+@import "base.css";
+
+.add-personnel-container {
+    -fx-padding: 30;
+    -fx-spacing: 20;
+}
+.form-grid {
+    -fx-hgap: 15;
+    -fx-vgap: 15;
+}
+
+.combo-box .list-cell {
+    -fx-pref-width: 100%;
+}
+
+
+.combo-box {
+    -fx-pref-width: 150px;
+}
+
+.combo-box#startHour, .combo-box#startMinute,
+.combo-box#endHour, .combo-box#endMinute {
+    -fx-pref-width: 70px;
+}

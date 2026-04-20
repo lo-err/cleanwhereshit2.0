@@ -1,0 +1,18 @@
+@import "base.css";
+
+.login-container {
+    -fx-padding: 40;
+    -fx-background-color: #f4f7fc;
+    -fx-alignment: center;
+    -fx-spacing: 20;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #3498db;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+.login-error {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+}
